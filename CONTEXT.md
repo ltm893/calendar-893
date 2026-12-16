@@ -12,7 +12,7 @@ Consumed by a website that reads calendar_outputs.json.
 | `aws-cdk-cognito-s3-base` | ✅ | Base: Cognito + S3 |
 | `aws-cdk-dropbox` | ✅ Deployed | Private file manager |
 | `aws-cdk-calendar` | ✅ Structure complete | Calendar CRUD — this repo |
-| `music-player-893` | 🔜 | iOS music player |
+| `ios-music-player` | 🔜 | iOS music player |
 | `mileage-expense-tracker` | ✅ | MET iOS app |
 
 ## What this stack owns
@@ -90,5 +90,5 @@ aws-cdk-calendar/
 
 ## Next steps
 1. Deploy and verify
-2. Build music-player-893
+2. Build ios-music-player
 3. Point the website at calendar_outputs.json
