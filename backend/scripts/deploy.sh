@@ -1,6 +1,6 @@
 #!/bin/bash
 # backend/scripts/deploy.sh
-# Deploys the calendar-893 CDK stack and writes calendar_outputs.json at repo root.
+# Deploys the aws-cdk-calendar CDK stack and writes calendar_outputs.json at repo root.
 #
 # Idempotent — safe to run on every deploy:
 #   - Cognito app client: checked by name, created only if missing
@@ -22,7 +22,7 @@ CONFIG_FILE="${BACKEND_DIR}/bin/config.ts"
 
 echo ""
 echo "╔══════════════════════════════════════════════╗"
-echo "║         calendar-893 — Backend Deploy        ║"
+echo "║       aws-cdk-calendar — Backend Deploy      ║"
 echo "╚══════════════════════════════════════════════╝"
 echo ""
 
@@ -35,18 +35,24 @@ if [ ! -f "$CONFIG_FILE" ]; then
 fi
 
 # ── Read config values ────────────────────────────────────────────────────────
-# id comes from cognito-s3-stack-893/base/bin/config.ts unless this config sets one.
+# id comes from aws-cdk-cognito-s3-base/base/bin/config.ts unless this config sets one.
 config_field() {
   grep -E "^[[:space:]]+$2:" "$1" | head -1 | sed 's/.*"\([^"]*\)".*/\1/'
 }
-BASE_CONFIG="${BASE_CONFIG_PATH:-${REPO_ROOT}/../cognito-s3-stack-893/base/bin/config.ts}"
+if [ -n "${BASE_CONFIG_PATH:-}" ]; then
+  BASE_CONFIG="$BASE_CONFIG_PATH"
+elif [ -f "${REPO_ROOT}/../aws-cdk-cognito-s3-base/base/bin/config.ts" ]; then
+  BASE_CONFIG="${REPO_ROOT}/../aws-cdk-cognito-s3-base/base/bin/config.ts"
+else
+  BASE_CONFIG="${REPO_ROOT}/../cognito-s3-stack-893/base/bin/config.ts"
+fi
 LOCAL_ID=$(config_field "$CONFIG_FILE" id)
 if [ -n "$LOCAL_ID" ] && [ "$LOCAL_ID" != "your-id-here" ]; then
   CONFIG_ID="$LOCAL_ID"
   ID_FROM="this config.ts"
 else
   if [ ! -f "$BASE_CONFIG" ]; then
-    echo "  ❌ id comes from cognito-s3-stack-893/base/bin/config.ts."
+    echo "  ❌ id comes from aws-cdk-cognito-s3-base/base/bin/config.ts."
     echo "     Not found at: $BASE_CONFIG"
     echo "     Set BASE_CONFIG_PATH if that repo is not a sibling."
     exit 1
@@ -231,5 +237,5 @@ echo "  App Client:     $APP_CLIENT_ID"
 echo "  DynamoDB:       $TABLE_NAME_OUT"
 echo "  ────────────────────────────────────────────────────"
 echo ""
-echo "  Next: share calendar_outputs.json with dliv-web-893."
+echo "  Next: point the website at calendar_outputs.json."
 echo ""

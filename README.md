@@ -1,9 +1,9 @@
-# calendar-893
+# aws-cdk-calendar
 
 CDK add-on backend for calendar CRUD on top of an existing Cognito User Pool.
 
 This repo deploys an authenticated API (`/calendar`) backed by a DynamoDB table.
-It is designed to work with `dliv-web` and other clients that read `calendar_outputs.json`.
+Clients read `calendar_outputs.json`.
 
 ## What this deploys
 
@@ -16,16 +16,17 @@ It is designed to work with `dliv-web` and other clients that read `calendar_out
 
 - AWS CLI configured (`aws sts get-caller-identity`)
 - Node.js 18+ (20 recommended)
-- AWS CDK bootstrapped once in that account and region. Steps: [Bootstrap CDK](https://github.com/ltm893/cognito-s3-stack-893#bootstrap-cdk)
+- AWS CDK bootstrapped once in that account and region. Steps: [Bootstrap CDK](https://github.com/ltm893/aws-cdk-cognito-s3-base#bootstrap-cdk)
 - Existing Cognito User Pool ID
 
 ## Quick start
 
 ```bash
-cd backend
+git clone https://github.com/ltm893/aws-cdk-calendar.git
+cd aws-cdk-calendar/backend
 cp bin/config.example.ts bin/config.ts
 # edit bin/config.ts: userPoolId
-# id comes from the sibling cognito-s3-stack-893/base/bin/config.ts
+# id comes from the sibling aws-cdk-cognito-s3-base/base/bin/config.ts
 # calendarTable defaults to {id}-calendar
 # createTable defaults to true; set it false after the first deploy
 
@@ -53,7 +54,7 @@ From `backend/`:
 
 - `backend/bin/config.ts` is local-only (gitignored).
 - Use `config.example.ts` as the committed template.
-- `id` comes from the sibling `cognito-s3-stack-893/base/bin/config.ts` when this config omits it. An `id` already set in this config is kept, so an existing stack name does not change.
+- `id` comes from the sibling `aws-cdk-cognito-s3-base/base/bin/config.ts` when this config omits it. An `id` already set in this config is kept, so an existing stack name does not change.
 - `calendarTable` defaults to `{id}-calendar`. Do not use `CalendarEvents`. That is the live DLIV table, and a second stack with that name reads and writes DLIV events.
 - `createTable` defaults to `true`. That first deploy creates the table. After it succeeds, set `createTable: false`. Later deploys import the table and leave it in place.
 

@@ -1,17 +1,17 @@
-# CONTEXT.md — calendar-893
+# CONTEXT.md — aws-cdk-calendar
 # Read this first at the start of every session.
 
 ## What this repo is
-Standalone add-on for cognito-s3-stack-893.
+Standalone add-on for aws-cdk-cognito-s3-base.
 Provides a calendar CRUD API backed by DynamoDB.
-Consumed by dliv-web-893.
+Consumed by a website that reads calendar_outputs.json.
 
 ## Part of the add-on family
 | Repo | Status | Description |
 |------|--------|-------------|
-| `cognito-s3-stack-893` | ✅ | Base: Cognito + S3 |
-| `dropbox-893` | ✅ Deployed | Private file manager |
-| `calendar-893` | ✅ Structure complete | Calendar CRUD — this repo |
+| `aws-cdk-cognito-s3-base` | ✅ | Base: Cognito + S3 |
+| `aws-cdk-dropbox` | ✅ Deployed | Private file manager |
+| `aws-cdk-calendar` | ✅ Structure complete | Calendar CRUD — this repo |
 | `music-player-893` | 🔜 | iOS music player |
 | `mileage-expense-tracker-893` | ✅ | MET iOS app |
 
@@ -22,7 +22,7 @@ Consumed by dliv-web-893.
 
 ## What this stack imports (never creates or deletes)
 - Cognito User Pool — from config.ts
-- `id` comes from the sibling `cognito-s3-stack-893/base/bin/config.ts` when this config omits it
+- `id` comes from the sibling `aws-cdk-cognito-s3-base/base/bin/config.ts` when this config omits it
 - DynamoDB table defaults to `{id}-calendar` when `calendarTable` is omitted
   `createTable` defaults to `true` and creates that table. Set it to `false` after the first deploy.
   Do not use `CalendarEvents`. That name is the live DLIV table.
@@ -36,14 +36,14 @@ this caused AccessDeniedException in dliv-893 and is fixed here from the start.
 Copy `backend/bin/config.example.ts` to `backend/bin/config.ts` and fill in your values. `config.ts` is gitignored.
 
 - Stack:         CalendarStack-{id}
-  `id` comes from the sibling `cognito-s3-stack-893/base/bin/config.ts` when this config omits it.
+  `id` comes from the sibling `aws-cdk-cognito-s3-base/base/bin/config.ts` when this config omits it.
 - User Pool:     us-east-1_XXXXXXXXX
 - DynamoDB:      {id}-calendar (omit `calendarTable`)
 - createTable:   defaults to `true`, which creates the table on first deploy. After that deploy succeeds, set `createTable: false`.
 
 ## Deploy command
 ```bash
-cd /Users/ltm893/Dev/projects/calendar-893/backend
+cd /Users/ltm893/Dev/projects/aws-cdk-calendar/backend
 chmod +x scripts/deploy.sh scripts/verify.sh
 ./scripts/deploy.sh
 ```
@@ -67,7 +67,7 @@ chmod +x scripts/deploy.sh scripts/verify.sh
 
 ## Structure
 ```
-calendar-893/
+aws-cdk-calendar/
 ├── backend/
 │   ├── bin/
 │   │   ├── app.ts
@@ -91,4 +91,4 @@ calendar-893/
 ## Next steps
 1. Deploy and verify
 2. Build music-player-893
-3. Build dliv-web-893
+3. Point the website at calendar_outputs.json

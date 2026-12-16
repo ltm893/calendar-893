@@ -1,7 +1,7 @@
 {
-  "name": "calendar-893-backend",
+  "name": "aws-cdk-calendar",
   "version": "1.0.0",
-  "description": "calendar-893 CDK stack — calendar add-on for cognito-s3-stack-893",
+  "description": "aws-cdk-calendar CDK stack — calendar add-on for aws-cdk-cognito-s3-base",
   "scripts": {
     "build":  "tsc",
     "deploy": "npx cdk deploy",

@@ -7,14 +7,14 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const config = {
-  // id is read from the sibling cognito-s3-stack-893/base/bin/config.ts.
+  // id is read from the sibling aws-cdk-cognito-s3-base/base/bin/config.ts.
   // Set id here only to keep an already-deployed stack name.
 
   // AWS region to deploy into. Omit to use the base config region.
   awsRegion: "us-east-1",
 
   // ── Auth ──────────────────────────────────────────────────────────────────
-  // Cognito User Pool ID — from your cognito-s3-stack-893 base_outputs.json
+  // Cognito User Pool ID — from your aws-cdk-cognito-s3-base base_outputs.json
   // or any existing pool.
   userPoolId: "us-east-1_XXXXXXXXX",
 

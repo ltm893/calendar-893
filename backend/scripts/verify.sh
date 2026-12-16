@@ -1,6 +1,6 @@
 #!/bin/bash
 # backend/scripts/verify.sh
-# Verifies the deployed calendar-893 stack by testing every API endpoint.
+# Verifies the deployed aws-cdk-calendar stack by testing every API endpoint.
 #
 # Usage:
 #   ./scripts/verify.sh --email your@email.com --password yourpassword
@@ -39,7 +39,7 @@ PASS=0; FAIL=0
 
 echo ""
 echo "╔══════════════════════════════════════════════╗"
-echo "║        calendar-893 — Verify Deployment      ║"
+echo "║      aws-cdk-calendar — Verify Deployment    ║"
 echo "╚══════════════════════════════════════════════╝"
 echo ""
 echo "  API URL:    $API_URL"
@@ -121,7 +121,7 @@ echo "  ────────────────────────
 TOTAL=$((PASS + FAIL))
 echo "  Results: ${PASS}/${TOTAL} passed"
 if [ "$FAIL" -eq 0 ]; then
-  echo "  ✅ All checks passed — calendar-893 is working correctly"
+  echo "  ✅ All checks passed — aws-cdk-calendar is working correctly"
 else
   echo "  ❌ ${FAIL} check(s) failed — review output above"
 fi

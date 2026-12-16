@@ -4,7 +4,11 @@ import { resolveCalendarTable, resolveCreateTable, resolveId, resolveRegion } fr
 
 export function baseConfigFile(): string {
   if (process.env.BASE_CONFIG_PATH) return process.env.BASE_CONFIG_PATH;
-  return path.resolve(__dirname, "../../../cognito-s3-stack-893/base/bin/config.ts");
+  const names = ["aws-cdk-cognito-s3-base", "cognito-s3-stack-893"];
+  const found = names
+    .map((name) => path.resolve(__dirname, "../../../" + name + "/base/bin/config.ts"))
+    .find((file) => fs.existsSync(file));
+  return found ?? path.resolve(__dirname, "../../../aws-cdk-cognito-s3-base/base/bin/config.ts");
 }
 
 function quotedField(text: string, key: string): string {
@@ -16,7 +20,7 @@ export function readBaseConfig(): { id: string; awsRegion: string } {
   const file = baseConfigFile();
   if (!fs.existsSync(file)) {
     throw new Error(
-      "Set id in cognito-s3-stack-893/base/bin/config.ts. Not found at " + file +
+      "Set id in aws-cdk-cognito-s3-base/base/bin/config.ts. Not found at " + file +
       ". Set BASE_CONFIG_PATH if that repo is not a sibling."
     );
   }
