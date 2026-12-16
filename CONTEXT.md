@@ -13,7 +13,7 @@ Consumed by a website that reads calendar_outputs.json.
 | `aws-cdk-dropbox` | ✅ Deployed | Private file manager |
 | `aws-cdk-calendar` | ✅ Structure complete | Calendar CRUD — this repo |
 | `music-player-893` | 🔜 | iOS music player |
-| `mileage-expense-tracker-893` | ✅ | MET iOS app |
+| `mileage-expense-tracker` | ✅ | MET iOS app |
 
 ## What this stack owns
 - API Gateway (idempotent — never recreated once deployed)
